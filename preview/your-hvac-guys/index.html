@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request form preview | Your HVAC Guys</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap">
+<style>
+  /* Defaults match the form's own light look; a details "theme" overrides them (see build.py). */
+  :root {
+    --brand: #2f4f4f;
+    --button-text: #ffffff;
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #e3e7ee;
+    --bg: #ffffff;
+    --soft: #f5f7fa;
+    --header-bg: #ffffff;
+    --card: #ffffff;
+    --card-border: #dfe3ea;
+    --field-bg: #ffffff;
+    --field-border: #c9cfd9;
+    --field-ink: #1d2433;
+    --field-placeholder: #8a93a3;
+    --heading-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --body-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --glow: none;
+    --heading: var(--ink);
+    --card-ink: var(--ink);
+    --card-muted: var(--muted);
+    --form-heading: var(--card-ink);
+    --header-border: var(--brand);
+    --accent: var(--muted);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body-font); font-size: 17px; line-height: 1.55; color: var(--ink); background: var(--soft); }
+  a { color: var(--brand); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  .preview-bar { background: #fff4d6; color: #5a4300; border-bottom: 1px solid #f0d58a; font-size: 15px; text-align: center; padding: 10px 16px; }
+  header { background: var(--header-bg); border-bottom: 6px solid var(--header-border); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding-top: 10px; padding-bottom: 10px; }
+  .logo-img { display: block; max-height: 72px; max-width: 220px; width: auto; height: auto; }
+  .head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+  .tagline { font-family: var(--heading-font); font-style: italic; font-weight: 700; font-size: 15px; color: var(--accent); }
+  .logo { font-family: var(--heading-font); font-weight: 800; font-size: 21px; letter-spacing: .02em; }
+  .call { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--brand); color: var(--button-text); font-family: var(--heading-font); font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 15px; }
+  main { padding: 32px 0 40px; }
+  h1, h2 { font-family: var(--heading-font); color: var(--heading); }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .box { max-width: 100%; }
+  h2 { font-size: 19px; margin: 28px 0 8px; }
+  ol { margin: 0; padding-left: 22px; color: var(--muted); }
+  ol li { margin-bottom: 6px; }
+  footer { padding: 0 0 32px; color: var(--muted); font-size: 15px; }
+  /* Restyle the embedded form to match the page (the form's own styles use plain .fc-form selectors). */
+  #firstcall-form .fc-form { max-width: 100%; font-family: var(--body-font); color: var(--card-ink); background: var(--card); border: 1px solid var(--card-border); box-shadow: var(--glow); }
+  #firstcall-form .fc-form h3 { font-family: var(--heading-font); color: var(--form-heading); }
+  #firstcall-form .fc-form .fc-sub, #firstcall-form .fc-form .fc-note { color: var(--card-muted); }
+  #firstcall-form .fc-form label { color: var(--card-ink); }
+  #firstcall-form .fc-form input[type=text], #firstcall-form .fc-form input[type=email], #firstcall-form .fc-form input[type=tel], #firstcall-form .fc-form textarea { color: var(--field-ink); background: var(--field-bg); border-color: var(--field-border); caret-color: var(--field-ink); }
+  #firstcall-form .fc-form input::placeholder, #firstcall-form .fc-form textarea::placeholder { color: var(--field-placeholder); opacity: 1; }
+  #firstcall-form .fc-form button { font-family: var(--heading-font); color: var(--button-text); }
+  :root { --button-text: #ffffff; --ink: #2f4f4f; --muted: #4a6666; --bg: #ffffff; --soft: #ffffff; --header-bg: #ffffff; --card: #d8fafa; --card-border: #2f4f4f; --field-bg: #ffffff; --field-border: #2f4f4f; --heading: #151515; --card-ink: #2f4f4f; --card-muted: #3d5c5c; --form-heading: #151515; --header-border: #d8fafa; --accent: #2f4f4f; --heading-font: 'Playfair Display', Georgia, serif, system-ui, sans-serif; --body-font: Roboto, Arial, sans-serif, system-ui, sans-serif; --field-ink: #1d2433; }
+  @media (max-width: 520px) { h1 { font-size: 25px; } .logo { font-size: 17px; } .logo-img { max-height: 52px; max-width: 150px; } .tagline { display: none; } }
+</style>
+</head>
+<body>
+<div class="preview-bar" role="note">Preview built for Your HVAC Guys by Sri at FirstCall Automation. Not public.</div>
+<header>
+  <div class="wrap">
+    <img class="logo-img" src="logo.png" alt="Your HVAC Guys">
+    <div class="head-right"><span class="tagline">Trusted Air Conditioning and Heating Services</span><a class="call" href="tel:7708658753">Call (770) 865-8753</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Your new request form</h1>
+    <p class="lead">This is the form we'd add to yourhvacguys.com, in your colors. Try it the way a customer would: fill it out with your own email address.</p>
+    <div class="box">
+      <div id="firstcall-form"></div>
+      <script src="https://firstcall-service.firstcall-service.workers.dev/form/preview-your-hvac-guys.js" async></script>
+    </div>
+
+    <h2>What happens when you send it</h2>
+    <ol>
+      <li>Within about a minute, you get a "We got your request" email from Your HVAC Guys.</li>
+      <li>The owner gets an alert with the customer's name, phone, email and what they need. (In this preview the alert goes to Sri. Once it's turned on, it goes to you.)</li>
+      <li>Every request is saved on a private page you can check anytime.</li>
+    </ol>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Preview by <a href="https://firstcall-automation.com">FirstCall Automation</a>, 2026. Not public.</div>
+</footer>
+</body>
+</html>
