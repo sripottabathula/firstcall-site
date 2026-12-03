@@ -23,7 +23,8 @@
   {
    "name": "Chattanooga",
    "lat": 35.0456,
-   "lon": -85.3097
+   "lon": -85.3097,
+   "above": true
   },
   {
    "name": "Greenville",

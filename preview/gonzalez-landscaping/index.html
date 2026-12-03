@@ -178,6 +178,17 @@
   .review-body figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
   .review-body figcaption span { color: var(--muted); font-weight: 600; }
   .review-body figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  /* Two real Google reviews, staggered (Sri's sketch: the left card sits lower) */
+  .rv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; max-width: 1080px; margin: 0 auto; }
+  .rv-card { margin: 0; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 38px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .rv-card:first-child { margin-top: 80px; }
+  .rv-card .stars { display: flex; gap: 4px; color: var(--star); }
+  .rv-card .stars svg { width: 22px; height: 22px; }
+  .rv-card blockquote { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .rv-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
+  .rv-card figcaption span { color: var(--muted); font-weight: 600; }
+  .rv-card figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  .reviews2 .head { margin-bottom: 28px; }
 
   .icon { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-tint); color: var(--brand-text); display: flex; align-items: center; justify-content: center; flex: none; }
   .icon svg { width: 26px; height: 26px; }
@@ -192,6 +203,7 @@
   .years.inline { position: static; display: block; width: fit-content; margin: 0 0 22px; padding: 16px 22px; }
   .years.inline strong { font-size: 30px; }
   .about .text { color: var(--muted); font-size: 18px; margin: 16px 0 26px; }
+  .about .text + .text { margin-top: -12px; }
   .ticks { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .ticks li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 
@@ -384,6 +396,10 @@
     .ba-tag { top: 8px; left: 8px; font-size: 11px; padding: 6px 9px; letter-spacing: .04em; }
     .review-body { padding: 26px 22px 28px; gap: 14px; }
     .review-body blockquote { font-size: 17px; }
+    .rv-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rv-card:first-child { margin-top: 0; }
+    .rv-card { padding: 26px 22px 28px; gap: 14px; }
+    .rv-card blockquote { font-size: 16.5px; }
     .panel { padding: 36px 22px; border-radius: 24px; }
     .svc-map { height: 440px; border-radius: 18px; }
     .svc-legend { font-size: 11.5px; padding: 8px 10px; }
@@ -481,6 +497,7 @@
       <div class="pcard"><img src="images/service-2.jpg" alt="Pavers and patios" loading="lazy"><div class="label"><h3>Pavers and patios</h3><p>Concrete patios converted to pavers, plus paver walkways with a clean border.</p><a class="more" href="#contact">Request this service</a></div></div>
       <div class="pcard"><img src="images/service-3.jpg" alt="Flower beds and clean-up" loading="lazy"><div class="label"><h3>Flower beds and clean-up</h3><p>Fresh mulch and flower beds, plus branch trimming and haul-off after storms.</p><a class="more" href="#contact">Request this service</a></div></div>
     </div>
+    
   </div>
 </section>
 
@@ -492,22 +509,24 @@
     <div>
       
       <span class="eyebrow">About us</span>
-      <h2>Your local landscapers in Flowery Branch</h2>
-      <p class="text">Gonzalez Landscaping is a landscape company on Chesapeake Trace Lane in Flowery Branch, serving Gainesville, Braselton, Winder and Buford. Call during business hours, or send a request any time and get a reply within a minute.</p>
+      <h2>About Gonzalez Landscaping</h2>
+      <p class="text">I&#x27;m Jose, and I run Gonzalez Landscaping out of Flowery Branch. My crew and I cut lawns, build paver patios and walkways, put in flower beds with fresh mulch, and haul off branches after storms.</p>
+      <p class="text">We work in Flowery Branch, Gainesville, Braselton, Winder and Buford. Customers tell us we show up on time, do neat work and charge a fair price. We have 4.7 stars from 13 Google reviews, and we are open Monday to Saturday. Send a request and you will get a reply within a minute.</p>
       <ul class="ticks">
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Lawn care and landscaping</span></li>
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Paver patios and walkways</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Flower beds and mulch</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Based in Flowery Branch</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>4.7 stars from 13 Google reviews</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Open Monday to Saturday</span></li>
       </ul>
       <a class="btn btn-brand" href="#contact">Request service</a>
     </div>
   </div>
 </section>
 
-<section class="review-band">
+<section class="review-band reviews2">
   <div class="wrap">
-    <figure class="review-card"><div class="review-media"><img src="images/review.jpg" alt="Job by Gonzalez Landscaping"></div><div class="review-body"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Jose and his team are super professional and their work is top notch. I highly recommend them especially if you are looking for a great and friendly landscaping crew to do any lawn work. The prices are great as well.&rdquo;</blockquote><figcaption><strong>moe k.</strong><span>Google review</span></figcaption></div></figure>
+    <div class="head center"><span class="eyebrow">Reviews</span><h2>Real Google reviews</h2></div>
+    <div class="rv-grid"><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Jose and his team are super professional and their work is top notch. I highly recommend them especially if you are looking for a great and friendly landscaping crew to do any lawn work. The prices are great as well.&rdquo;</blockquote><figcaption><strong>moe k.</strong><span>Google review</span></figcaption></figure><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Jose and his team did a great job transforming our concrete patio to pavers - they showed up on time and worked all day efficiently to get our project done. I would hire Jose and his team again for future projects. They were very professional...&rdquo;</blockquote><figcaption><strong>Mackenzie F.</strong><span>Google review</span></figcaption></figure></div>
   </div>
 </section>
 

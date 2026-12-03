@@ -178,6 +178,17 @@
   .review-body figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
   .review-body figcaption span { color: var(--muted); font-weight: 600; }
   .review-body figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  /* Two real Google reviews, staggered (Sri's sketch: the left card sits lower) */
+  .rv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; max-width: 1080px; margin: 0 auto; }
+  .rv-card { margin: 0; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 38px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .rv-card:first-child { margin-top: 80px; }
+  .rv-card .stars { display: flex; gap: 4px; color: var(--star); }
+  .rv-card .stars svg { width: 22px; height: 22px; }
+  .rv-card blockquote { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .rv-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
+  .rv-card figcaption span { color: var(--muted); font-weight: 600; }
+  .rv-card figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  .reviews2 .head { margin-bottom: 28px; }
 
   .icon { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-tint); color: var(--brand-text); display: flex; align-items: center; justify-content: center; flex: none; }
   .icon svg { width: 26px; height: 26px; }
@@ -192,6 +203,7 @@
   .years.inline { position: static; display: block; width: fit-content; margin: 0 0 22px; padding: 16px 22px; }
   .years.inline strong { font-size: 30px; }
   .about .text { color: var(--muted); font-size: 18px; margin: 16px 0 26px; }
+  .about .text + .text { margin-top: -12px; }
   .ticks { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .ticks li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 
@@ -384,6 +396,10 @@
     .ba-tag { top: 8px; left: 8px; font-size: 11px; padding: 6px 9px; letter-spacing: .04em; }
     .review-body { padding: 26px 22px 28px; gap: 14px; }
     .review-body blockquote { font-size: 17px; }
+    .rv-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rv-card:first-child { margin-top: 0; }
+    .rv-card { padding: 26px 22px 28px; gap: 14px; }
+    .rv-card blockquote { font-size: 16.5px; }
     .panel { padding: 36px 22px; border-radius: 24px; }
     .svc-map { height: 440px; border-radius: 18px; }
     .svc-legend { font-size: 11.5px; padding: 8px 10px; }
@@ -477,10 +493,11 @@
       <p class="sub">Removals, mulching and cleanup, here is what we are called for.</p>
     </div>
     <div class="grid3">
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z"/><path d="M12 19v3"/></svg></div><h3>Tree removal</h3><p>Large and hard-to-reach trees taken down in one visit, with the crew cleaning up behind them.</p><a class="more" href="#contact">Request this service</a></div></div>
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div><h3>Mulching</h3><p>Fallen trees and limbs mulched on site so the yard is left clear.</p><a class="more" href="#contact">Request this service</a></div></div>
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 12-8.5 8.5a2.12 2.12 0 1 1-3-3L11 9"/><path d="M15 13 9 7l4-4 6 6h3a8 8 0 0 1-7 7z"/></svg></div><h3>Fallen tree cleanup</h3><p>Trees and limbs that land on a roof, shop or yard cleared away.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-1.jpg" alt="Tree removal" loading="lazy"><div class="label"><h3>Tree removal</h3><p>Large and hard-to-reach trees taken down in one visit, with the crew cleaning up behind them.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-2.jpg" alt="Mulching" loading="lazy"><div class="label"><h3>Mulching</h3><p>Fallen trees and limbs mulched on site so the yard is left clear.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-3.jpg" alt="Fallen tree cleanup" loading="lazy"><div class="label"><h3>Fallen tree cleanup</h3><p>Trees and limbs that land on a roof, shop or yard cleared away.</p><a class="more" href="#contact">Request this service</a></div></div>
     </div>
+    <p class="sample-note">Sample photos shown until we add your own job photos.</p>
   </div>
 </section>
 
@@ -492,22 +509,24 @@
     <div>
       
       <span class="eyebrow">About us</span>
-      <h2>Your local tree crew in Dahlonega</h2>
-      <p class="text">Rebollar&#x27;s Tree Service is a family owned business in Dahlonega. Send a request any time and get a reply within a minute.</p>
+      <h2>Family owned in Dahlonega</h2>
+      <p class="text">I&#x27;m Bobby Rebollar, and my family owns Rebollar&#x27;s Tree Service in Dahlonega. We take down big trees, clear fallen ones, mulch the limbs and clean up before we leave, including trees and limbs that land on a roof, shop or yard.</p>
+      <p class="text">Folks around Dahlonega and Lumpkin County have given us a 5.0 rating from 118 Google reviews. Customers tell us we give a quick, fair quote, show up on time and leave the yard clean. We&#x27;re open 24 hours, so call when a tree comes down, or send a request here and get a reply within a minute.</p>
       <ul class="ticks">
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Family owned business</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Tree removal</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Mulching</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Cleanup after the job</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>5.0 stars from 118 reviews</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Dahlonega and Lumpkin County</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Quick, fair quotes</span></li>
       </ul>
       <a class="btn btn-brand" href="#contact">Request service</a>
     </div>
   </div>
 </section>
 
-<section class="review-band">
+<section class="review-band reviews2">
   <div class="wrap">
-    <figure class="review-card"><div class="review-media"><img src="images/review.jpg" alt="Job by Rebollar&#x27;s Tree Service"></div><div class="review-body"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Excellent service! I had trees fall on two of my shops and another limb hanging over my house. Bobby came out the same day to look at them and gave me a very reasonable quote to remove and mulch the trees. The next day his crew was here at 9am, and all the trees were gone by 1pm. They even helped put a tarp over the hole the tree left in my shop roof. A great price and great customer service too!&rdquo;</blockquote><figcaption><strong>Collins D.</strong><span>Google review</span></figcaption></div></figure>
+    <div class="head center"><span class="eyebrow">Reviews</span><h2>Real Google reviews</h2></div>
+    <div class="rv-grid"><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Excellent service! I had trees fall on two of my shops and another limb hanging over my house. Bobby came out the same day to look at them and gave me a very reasonable quote to remove and mulch the trees. The next day his crew was here at 9am, and all the trees were gone by 1pm. They even helped put a tarp over the hole the tree left in my shop roof. A great price and great customer service too!&rdquo;</blockquote><figcaption><strong>Collins D.</strong><span>Google review</span></figcaption></figure><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;We are extremely pleased with Rebollar&#x27;s Tree Service. Bobby came out promptly and provided a quote which was very reasonable. Bobby &amp; his team arrived early on the day we scheduled the service and they did a great job. We had three very large trees taken down plus a few others, and all the work was completed in one day with little disruption to the surrounding trees/landscape. The team was professional and cleaned up after themselves. I would absolutely recommend them if you are in need of a tree service.&rdquo;</blockquote><figcaption><strong>Elissa E.</strong><span>Google review</span></figcaption></figure></div>
   </div>
 </section>
 

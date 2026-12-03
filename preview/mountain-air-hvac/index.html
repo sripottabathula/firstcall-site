@@ -178,6 +178,17 @@
   .review-body figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
   .review-body figcaption span { color: var(--muted); font-weight: 600; }
   .review-body figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  /* Two real Google reviews, staggered (Sri's sketch: the left card sits lower) */
+  .rv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; max-width: 1080px; margin: 0 auto; }
+  .rv-card { margin: 0; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 38px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .rv-card:first-child { margin-top: 80px; }
+  .rv-card .stars { display: flex; gap: 4px; color: var(--star); }
+  .rv-card .stars svg { width: 22px; height: 22px; }
+  .rv-card blockquote { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .rv-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
+  .rv-card figcaption span { color: var(--muted); font-weight: 600; }
+  .rv-card figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  .reviews2 .head { margin-bottom: 28px; }
 
   .icon { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-tint); color: var(--brand-text); display: flex; align-items: center; justify-content: center; flex: none; }
   .icon svg { width: 26px; height: 26px; }
@@ -192,6 +203,7 @@
   .years.inline { position: static; display: block; width: fit-content; margin: 0 0 22px; padding: 16px 22px; }
   .years.inline strong { font-size: 30px; }
   .about .text { color: var(--muted); font-size: 18px; margin: 16px 0 26px; }
+  .about .text + .text { margin-top: -12px; }
   .ticks { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .ticks li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 
@@ -384,6 +396,10 @@
     .ba-tag { top: 8px; left: 8px; font-size: 11px; padding: 6px 9px; letter-spacing: .04em; }
     .review-body { padding: 26px 22px 28px; gap: 14px; }
     .review-body blockquote { font-size: 17px; }
+    .rv-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rv-card:first-child { margin-top: 0; }
+    .rv-card { padding: 26px 22px 28px; gap: 14px; }
+    .rv-card blockquote { font-size: 16.5px; }
     .panel { padding: 36px 22px; border-radius: 24px; }
     .svc-map { height: 440px; border-radius: 18px; }
     .svc-legend { font-size: 11.5px; padding: 8px 10px; }
@@ -450,7 +466,7 @@
         <a class="btn btn-line" href="tel:7068092056"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (706) 809-2056</a>
       </div>
       <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span>4.8 on Google</span><span class="dot">·</span><span>19 reviews</span></div>
-      <a class="license-badge text" href="https://goals.sos.ga.gov/GASOSOneStop/s/licensee-search" target="_blank" rel="noopener" title="Check license CR110008 on the Georgia Secretary of State site"><span class="lic-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>License #CR110008</strong></span></a>
+      <a class="license-badge" href="https://goals.sos.ga.gov/GASOSOneStop/s/licensee-search" target="_blank" rel="noopener" title="Check license CR110008 on the Georgia Secretary of State site"><img src="images/license-badge.png" alt="Georgia licensed conditioned air contractor, license CR110008" width="150" height="100"><span><strong>Georgia licensed conditioned air contractor</strong>License #CR110008</span></a>
     </div>
     <div class="hero-media">
       <div class="photo"><img src="images/hero.jpg" alt="Recent hvac job by Mountain Air HVAC"></div>
@@ -478,10 +494,11 @@
       <p class="sub">Heating, cooling and new systems, here is what customers call us for.</p>
     </div>
     <div class="grid3">
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div><h3>Heating repair</h3><p>Furnaces and heat that stopped working, checked over and fixed.</p><a class="more" href="#contact">Request this service</a></div></div>
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg></div><h3>Air conditioning repair</h3><p>AC units that quit or run poorly, diagnosed and repaired.</p><a class="more" href="#contact">Request this service</a></div></div>
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></div><h3>System installs</h3><p>New outdoor units, furnaces and air handlers installed for homes.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-1.jpg" alt="Heating repair" loading="lazy"><div class="label"><h3>Heating repair</h3><p>Furnaces and heat that stopped working, checked over and fixed.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-2.jpg" alt="Air conditioning repair" loading="lazy"><div class="label"><h3>Air conditioning repair</h3><p>AC units that quit or run poorly, diagnosed and repaired.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-3.jpg" alt="System installs" loading="lazy"><div class="label"><h3>System installs</h3><p>New outdoor units, furnaces and air handlers installed for homes.</p><a class="more" href="#contact">Request this service</a></div></div>
     </div>
+    
   </div>
 </section>
 
@@ -493,12 +510,13 @@
     <div>
       
       <span class="eyebrow">About us</span>
-      <h2>Your local HVAC company in Toccoa</h2>
-      <p class="text">Mountain Air HVAC is a residential heating and air conditioning company in Toccoa, run by Chris Starnes. Call during business hours, or send a request any time and get a reply within a minute.</p>
+      <h2>Meet Chris Starnes</h2>
+      <p class="text">I&#x27;m Chris Starnes, and I run Mountain Air HVAC in Toccoa. I&#x27;m a Georgia licensed conditioned air contractor (license CR110008), and I&#x27;ve held it since 2012. We take care of heating and air conditioning for homes in Toccoa, Martin and Eastanollee, from repairs to new systems.</p>
+      <p class="text">Our 19 Google reviews average 4.8 stars. Customers tell us I explain the problem clearly, check the whole system and come out when I say I will. Thank you for trusting us with your home. Call Monday to Friday, 8 AM to 5 PM, or send a request any time.</p>
       <ul class="ticks">
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Georgia licensed conditioned air contractor</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Georgia licensed (CR110008)</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>4.8 stars from 19 Google reviews</span></li>
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Heating and cooling repair</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>New system installs</span></li>
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Toccoa, Martin and Eastanollee</span></li>
       </ul>
       <a class="btn btn-brand" href="#contact">Request service</a>
@@ -506,9 +524,10 @@
   </div>
 </section>
 
-<section class="review-band">
+<section class="review-band reviews2">
   <div class="wrap">
-    <figure class="review-card no-media"><div class="review-body"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Chris came out to fixed the heat in my house today. He is a very knowledgeable and fantastic guy. He explained the issue to me very clearly and checked the entire system thoroughly for any other issues. Im happy I chose Mountain Air HVAC. I highly recommend him if you have any issues with your HVAC.&rdquo;</blockquote><figcaption><strong>Anthony H.</strong><span>Google review</span></figcaption></div></figure>
+    <div class="head center"><span class="eyebrow">Reviews</span><h2>Real Google reviews</h2></div>
+    <div class="rv-grid"><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Chris came out to fixed the heat in my house today. He is a very knowledgeable and fantastic guy. He explained the issue to me very clearly and checked the entire system thoroughly for any other issues. Im happy I chose Mountain Air HVAC. I highly recommend him if you have any issues with your HVAC.&rdquo;</blockquote><figcaption><strong>Anthony H.</strong><span>Google review</span></figcaption></figure><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;We contacted Chris about our air conditioning not working, and he told us he could be out the next day. He came when he said he would and fixed it within an hour. He was very professional and I would highly recommend him! We will use him again!&rdquo;</blockquote><figcaption><strong>Brittany A.</strong><span>Google review</span></figcaption></figure></div>
   </div>
 </section>
 

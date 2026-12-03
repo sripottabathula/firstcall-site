@@ -127,12 +127,6 @@
         "circle-stroke-color": "#05202b", "circle-stroke-width": 1.2 } });
     map.addLayer({ id: "town-dot", type: "circle", source: "towns",
       paint: { "circle-color": "#ffffff", "circle-radius": 3.2, "circle-stroke-color": "#05202b", "circle-stroke-width": 1 } });
-    map.addLayer({ id: "city-name", type: "symbol", source: "cities",
-      layout: { "text-field": ["get", "name"], "text-font": ["case", ["get", "big"], ["literal", ["Noto Sans Bold"]], ["literal", ["Noto Sans Regular"]]],
-        "text-size": ["case", ["get", "big"], 17, 14],
-        "text-anchor": ["case", ["get", "west"], "right", "left"],
-        "text-offset": ["case", ["get", "west"], ["literal", [-0.7, 0]], ["literal", [0.7, 0]]] },
-      paint: { "text-color": "#ffffff", "text-halo-color": "rgba(4,24,32,0.9)", "text-halo-width": 1.6 } });
     var townPaint = { "text-color": "#ffffff", "text-halo-color": "rgba(4,24,32,0.95)", "text-halo-width": 1.6 };
     map.addLayer({ id: "town-name-east", type: "symbol", source: "towns", filter: ["!", ["get", "west"]],
       layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12.5, "text-padding": 1,
@@ -142,11 +136,18 @@
       layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12.5, "text-padding": 1,
         "text-variable-anchor": ["right", "bottom-right", "top-right", "bottom", "top"],
         "text-radial-offset": 0.6, "text-justify": "auto" }, paint: townPaint });
+    // Anchor cities go on top: MapLibre places later layers first, so Atlanta keeps its label and a nearby town label moves aside.
+    map.addLayer({ id: "city-name", type: "symbol", source: "cities",
+      layout: { "text-field": ["get", "name"], "text-font": ["case", ["get", "big"], ["literal", ["Noto Sans Bold"]], ["literal", ["Noto Sans Regular"]]],
+        "text-size": ["case", ["get", "big"], 17, 14],
+        "text-anchor": ["case", ["get", "above"], (small ? "bottom-left" : "bottom"), ["get", "west"], "right", "left"],
+        "text-offset": ["case", ["get", "above"], ["literal", small ? [-0.3, -0.5] : [0, -0.6]], ["get", "west"], ["literal", [-0.7, 0]], ["literal", [0.7, 0]]] },
+      paint: { "text-color": "#ffffff", "text-halo-color": "rgba(4,24,32,0.9)", "text-halo-width": 1.6 } });
   }
 
   function points(list) {
     return { type: "FeatureCollection", features: (list || []).map(function (p) {
-      return { type: "Feature", properties: { name: p.name, big: !!p.big, west: !!p.west },
+      return { type: "Feature", properties: { name: p.name, big: !!p.big, west: !!p.west, above: !!p.above },
         geometry: { type: "Point", coordinates: [p.lon, p.lat] } };
     }) };
   }
@@ -213,7 +214,7 @@
         var b = areaBounds(area);
         b[0][0] = Math.min(b[0][0], pt[0]); b[0][1] = Math.min(b[0][1], pt[1]);
         b[1][0] = Math.max(b[1][0], pt[0]); b[1][1] = Math.max(b[1][1], pt[1]);
-        map.fitBounds(b, { padding: { top: 110, bottom: 50, left: 40, right: 60 }, maxZoom: 9, duration: 1200 });
+        map.fitBounds(b, { padding: { top: 60, bottom: 120, left: 40, right: 60 }, maxZoom: 9, duration: 1200 });
         if (inArea(pt, area)) say("You're in our service area", "ok");
         else say("Outside our main area — send a quick request to confirm", "near");
         btn.disabled = false;
@@ -238,7 +239,7 @@
             container: box.querySelector(".svc-map-canvas"),
             style: style(),
             bounds: small ? GA_BOUNDS : VIEW_BOUNDS,
-            fitBoundsOptions: { padding: small ? { top: 50, bottom: 14, left: 6, right: 6 } : { top: 54, bottom: 26, left: 10, right: 60 } },
+            fitBoundsOptions: { padding: small ? { top: 52, bottom: 92, left: 6, right: 6 } : { top: 54, bottom: 58, left: 10, right: 60 } },
             dragRotate: false,
             pitchWithRotate: false,
             attributionControl: { compact: true },

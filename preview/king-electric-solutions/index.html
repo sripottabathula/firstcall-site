@@ -178,6 +178,17 @@
   .review-body figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
   .review-body figcaption span { color: var(--muted); font-weight: 600; }
   .review-body figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  /* Two real Google reviews, staggered (Sri's sketch: the left card sits lower) */
+  .rv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; max-width: 1080px; margin: 0 auto; }
+  .rv-card { margin: 0; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 38px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .rv-card:first-child { margin-top: 80px; }
+  .rv-card .stars { display: flex; gap: 4px; color: var(--star); }
+  .rv-card .stars svg { width: 22px; height: 22px; }
+  .rv-card blockquote { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .rv-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
+  .rv-card figcaption span { color: var(--muted); font-weight: 600; }
+  .rv-card figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  .reviews2 .head { margin-bottom: 28px; }
 
   .icon { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-tint); color: var(--brand-text); display: flex; align-items: center; justify-content: center; flex: none; }
   .icon svg { width: 26px; height: 26px; }
@@ -192,6 +203,7 @@
   .years.inline { position: static; display: block; width: fit-content; margin: 0 0 22px; padding: 16px 22px; }
   .years.inline strong { font-size: 30px; }
   .about .text { color: var(--muted); font-size: 18px; margin: 16px 0 26px; }
+  .about .text + .text { margin-top: -12px; }
   .ticks { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .ticks li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 
@@ -384,6 +396,10 @@
     .ba-tag { top: 8px; left: 8px; font-size: 11px; padding: 6px 9px; letter-spacing: .04em; }
     .review-body { padding: 26px 22px 28px; gap: 14px; }
     .review-body blockquote { font-size: 17px; }
+    .rv-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rv-card:first-child { margin-top: 0; }
+    .rv-card { padding: 26px 22px 28px; gap: 14px; }
+    .rv-card blockquote { font-size: 16.5px; }
     .panel { padding: 36px 22px; border-radius: 24px; }
     .svc-map { height: 440px; border-radius: 18px; }
     .svc-legend { font-size: 11.5px; padding: 8px 10px; }
@@ -481,6 +497,7 @@
       <div class="pcard"><img src="images/service-2.jpg" alt="Custom lighting and fans" loading="lazy"><div class="label"><h3>Custom lighting and fans</h3><p>Chandeliers, custom lighting and ceiling fans installed and wired.</p><a class="more" href="#contact">Request this service</a></div></div>
       <div class="pcard"><img src="images/service-3.jpg" alt="EV charger installation" loading="lazy"><div class="label"><h3>EV charger installation</h3><p>Home EV chargers installed and ready to use.</p><a class="more" href="#contact">Request this service</a></div></div>
     </div>
+    
   </div>
 </section>
 
@@ -492,22 +509,24 @@
     <div>
       
       <span class="eyebrow">About us</span>
-      <h2>Your local electricians in Cumming</h2>
-      <p class="text">King Electric Solutions is based in Cumming and serves North Georgia and Metro Atlanta, from service upgrades and panel work to EV charging and custom lighting. Send a request any time and get a reply within a minute.</p>
+      <h2>About King Electric Solutions</h2>
+      <p class="text">I&#x27;m Thomas King, and I run King Electric Solutions in Cumming. We are electricians for homes and businesses across North Georgia and Metro Atlanta. We do panel work and service upgrades, EV charger installs, custom lighting and ceiling fans.</p>
+      <p class="text">Customers tell us we show up fast, communicate well and leave panels neatly labeled. We have 5.0 stars from 16 Google reviews, and we&#x27;re open 24 hours. Send a request and you will get a reply within a minute.</p>
       <ul class="ticks">
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Residential and commercial</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Service upgrades and panel work</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>EV charging and custom lighting</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Based in Cumming</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Panels, EV chargers and lighting</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>5.0 stars from 16 Google reviews</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Open 24 hours</span></li>
       </ul>
       <a class="btn btn-brand" href="#contact">Request service</a>
     </div>
   </div>
 </section>
 
-<section class="review-band">
+<section class="review-band reviews2">
   <div class="wrap">
-    <figure class="review-card"><div class="review-media"><img src="images/review.jpg" alt="Job by King Electric Solutions"></div><div class="review-body"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;This business I will recommend to anyone for electrician needs. They installed my EV charger at my home. They were prompt and did everything they said they would do plus more. This business also have reasonable prices.&rdquo;</blockquote><figcaption><strong>marcus a.</strong><span>Google review</span></figcaption></div></figure>
+    <div class="head center"><span class="eyebrow">Reviews</span><h2>Real Google reviews</h2></div>
+    <div class="rv-grid"><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Mr. Thomas came to my home, I was out of power and it was a difficult problem I wasn’t sure anyone could fix. I was terrified. King Electric Solutions was there before I could blink. Everything was done quickly, with pleasure. Would recommend for anyone with any electrical issues.&rdquo;</blockquote><figcaption><strong>Anderson C.</strong><span>Google review</span></figcaption></figure><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;The best electrical sub I’ve ever hired in 10 years of contracting! Perfectly labeled panels, clean, crisp wiring and level cover plates, what more can you ask for!&rdquo;</blockquote><figcaption><strong>JACOB W.</strong><span>Google review</span></figcaption></figure></div>
   </div>
 </section>
 

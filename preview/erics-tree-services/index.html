@@ -178,6 +178,17 @@
   .review-body figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
   .review-body figcaption span { color: var(--muted); font-weight: 600; }
   .review-body figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  /* Two real Google reviews, staggered (Sri's sketch: the left card sits lower) */
+  .rv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: start; max-width: 1080px; margin: 0 auto; }
+  .rv-card { margin: 0; background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 38px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .rv-card:first-child { margin-top: 80px; }
+  .rv-card .stars { display: flex; gap: 4px; color: var(--star); }
+  .rv-card .stars svg { width: 22px; height: 22px; }
+  .rv-card blockquote { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink); }
+  .rv-card figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 15.5px; }
+  .rv-card figcaption span { color: var(--muted); font-weight: 600; }
+  .rv-card figcaption span::before { content: "·"; margin-right: 12px; color: var(--muted); }
+  .reviews2 .head { margin-bottom: 28px; }
 
   .icon { width: 52px; height: 52px; border-radius: 14px; background: var(--brand-tint); color: var(--brand-text); display: flex; align-items: center; justify-content: center; flex: none; }
   .icon svg { width: 26px; height: 26px; }
@@ -192,6 +203,7 @@
   .years.inline { position: static; display: block; width: fit-content; margin: 0 0 22px; padding: 16px 22px; }
   .years.inline strong { font-size: 30px; }
   .about .text { color: var(--muted); font-size: 18px; margin: 16px 0 26px; }
+  .about .text + .text { margin-top: -12px; }
   .ticks { list-style: none; padding: 0; margin: 0 0 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .ticks li { display: flex; gap: 12px; align-items: center; font-weight: 600; }
 
@@ -384,6 +396,10 @@
     .ba-tag { top: 8px; left: 8px; font-size: 11px; padding: 6px 9px; letter-spacing: .04em; }
     .review-body { padding: 26px 22px 28px; gap: 14px; }
     .review-body blockquote { font-size: 17px; }
+    .rv-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .rv-card:first-child { margin-top: 0; }
+    .rv-card { padding: 26px 22px 28px; gap: 14px; }
+    .rv-card blockquote { font-size: 16.5px; }
     .panel { padding: 36px 22px; border-radius: 24px; }
     .svc-map { height: 440px; border-radius: 18px; }
     .svc-legend { font-size: 11.5px; padding: 8px 10px; }
@@ -477,10 +493,11 @@
       <p class="sub">From a fallen tree to a leaning one, here is what we take care of.</p>
     </div>
     <div class="grid3">
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z"/><path d="M12 19v3"/></svg></div><h3>Tree removal</h3><p>Fallen, leaning and unwanted trees cut down, including trees that have come down on a house.</p><a class="more" href="#contact">Request this service</a></div></div>
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12"/><path d="M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/></svg></div><h3>Tree trimming</h3><p>Limbs trimmed back and extra trimming done around the yard when the whole tree does not need to come down.</p><a class="more" href="#contact">Request this service</a></div></div>
-      <div class="card"><div class="body"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><h3>Debris cleanup</h3><p>Logs, limbs and debris cleared away so the yard is left tidy.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-1.jpg" alt="Tree removal" loading="lazy"><div class="label"><h3>Tree removal</h3><p>Fallen, leaning and unwanted trees cut down, including trees that have come down on a house.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-2.jpg" alt="Tree trimming" loading="lazy"><div class="label"><h3>Tree trimming</h3><p>Limbs trimmed back and extra trimming done around the yard when the whole tree does not need to come down.</p><a class="more" href="#contact">Request this service</a></div></div>
+      <div class="pcard"><img src="images/service-3.jpg" alt="Debris cleanup" loading="lazy"><div class="label"><h3>Debris cleanup</h3><p>Logs, limbs and debris cleared away so the yard is left tidy.</p><a class="more" href="#contact">Request this service</a></div></div>
     </div>
+    <p class="sample-note">Sample photos shown until we add your own job photos.</p>
   </div>
 </section>
 
@@ -492,22 +509,24 @@
     <div>
       
       <span class="eyebrow">About us</span>
-      <h2>Your local tree crew in Lilburn</h2>
-      <p class="text">Eric&#x27;s Tree Services is a local, family-owned tree service in Lilburn offering affordable, honest pricing. Call anytime, or send a request and get a reply within a minute.</p>
+      <h2>Local and family-owned</h2>
+      <p class="text">We&#x27;re Eric&#x27;s Tree Services in Lilburn, a local, family-owned crew. You deal directly with the owner, with no salesmen and no pressure. We give free estimates and honest, affordable pricing.</p>
+      <p class="text">Customers in Lilburn and around Gwinnett County have given us 4.8 stars from 37 Google reviews. They tell us we show up early, take trees down safely near their homes, clean up thoroughly and respect their property. We&#x27;re open 24 hours. Call anytime, or send a request here and get a reply within a minute.</p>
       <ul class="ticks">
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Free estimates</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Tree removal and trimming</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Debris cleanup</span></li>
-        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Family-owned</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Free estimates, no pressure</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Local and family-owned</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>4.8 stars on Google</span></li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Lilburn and Gwinnett County</span></li>
       </ul>
       <a class="btn btn-brand" href="#contact">Request service</a>
     </div>
   </div>
 </section>
 
-<section class="review-band">
+<section class="review-band reviews2">
   <div class="wrap">
-    <figure class="review-card no-media"><div class="review-body"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;I had a tree fall on my home and I called Eric. He came immediately.  I had received a quote from another  company.  Eric cut down the fallen tree, suggested we should cut another leaning tree plus some weed trees for just $200 more than my first quote. Eric and his  crew were professional,  kind and respected my property. I will definitely use him again.&rdquo;</blockquote><figcaption><strong>Tula B.</strong><span>Google review</span></figcaption></div></figure>
+    <div class="head center"><span class="eyebrow">Reviews</span><h2>Real Google reviews</h2></div>
+    <div class="rv-grid"><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;Eric’s Tree service is 5-stars amazing! If you’re looking for professional, kind, affordable, and experienced tree removal/trimming, look no further. Eric and his crew are exceptional. Eric took time to assess our property carefully and listened to what we needed. He offered a fair price and reasonable time frame to get the job done. He also went above and beyond, offering to do a few extra clean up things for us. On the day of service, he showed up early to get started and finished the same day, leaving our property looking even better than before...&rdquo;</blockquote><figcaption><strong>Heather H.</strong><span>Google review</span></figcaption></figure><figure class="rv-card"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><blockquote>&ldquo;We recently used Eric’s Tree Services to remove 4 trees from our property. Eric was very professional, responsive, prompt, and communicated well. He and his team did great work, efficiently removing the trees and cleaning up thoroughly. They also performed stump grinding. The price was very fair, and I was very pleased with the process and outcome. They are now my go to tree service, and I will keep using them. I highly recommend them.&rdquo;</blockquote><figcaption><strong>Ron B.</strong><span>Google review</span></figcaption></figure></div>
   </div>
 </section>
 
