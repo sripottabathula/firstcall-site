@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request form preview | William&#x27;s Pressure Washing</title>
+<meta name="robots" content="noindex, nofollow">
+
+<style>
+  /* Defaults match the form's own light look; a details "theme" overrides them (see build.py). */
+  :root {
+    --brand: #4a6a8c;
+    --button-text: #ffffff;
+    --ink: #1d2433;
+    --muted: #5b6475;
+    --line: #e3e7ee;
+    --bg: #ffffff;
+    --soft: #f5f7fa;
+    --header-bg: #ffffff;
+    --card: #ffffff;
+    --card-border: #dfe3ea;
+    --field-bg: #ffffff;
+    --field-border: #c9cfd9;
+    --field-ink: #1d2433;
+    --field-placeholder: #8a93a3;
+    --heading-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --body-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --glow: none;
+    --heading: var(--ink);
+    --card-ink: var(--ink);
+    --card-muted: var(--muted);
+    --form-heading: var(--card-ink);
+    --header-border: var(--brand);
+    --accent: var(--muted);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--body-font); font-size: 17px; line-height: 1.55; color: var(--ink); background: var(--soft); }
+  a { color: var(--brand); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+  .preview-bar { background: #fff4d6; color: #5a4300; border-bottom: 1px solid #f0d58a; font-size: 15px; text-align: center; padding: 10px 16px; }
+  header { background: var(--header-bg); border-bottom: 6px solid var(--header-border); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding-top: 10px; padding-bottom: 10px; }
+  .logo-img { display: block; max-height: 72px; max-width: 220px; width: auto; height: auto; }
+  .head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
+  .tagline { font-family: var(--heading-font); font-style: italic; font-weight: 700; font-size: 15px; color: var(--accent); }
+  .logo { font-family: var(--heading-font); font-weight: 800; font-size: 21px; letter-spacing: .02em; }
+  .call { display: inline-block; padding: 8px 14px; border-radius: 8px; background: var(--brand); color: var(--button-text); font-family: var(--heading-font); font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 15px; }
+  main { padding: 32px 0 40px; }
+  h1, h2 { font-family: var(--heading-font); color: var(--heading); }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .box { max-width: 100%; }
+  h2 { font-size: 19px; margin: 28px 0 8px; }
+  ol { margin: 0; padding-left: 22px; color: var(--muted); }
+  ol li { margin-bottom: 6px; }
+  footer { padding: 0 0 32px; color: var(--muted); font-size: 15px; }
+  /* Restyle the embedded form to match the page (the form's own styles use plain .fc-form selectors). */
+  /* Branded form card: same style as the full-site previews. Card = the website's main color, band = its header color,
+     button = website button color or, if the site has none, the logo's accent. build.py checks every pair (4.5:1). */
+  .card { background: var(--fc-bg); color: #fff; border-radius: 20px; padding: 28px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 14px 34px rgba(0, 0, 0, .14); }
+  .card-logo { display: flex; align-items: center; gap: 14px; background: var(--fc-band); color: var(--fc-band-ink); margin: -28px -28px 24px; padding: 14px 28px; min-height: 84px; border-bottom: 1px solid rgba(0, 0, 0, .06); }
+  .card-logo img { display: block; max-height: 60px; max-width: 200px; width: auto; height: auto; }
+  .card-logo span { font-family: var(--heading-font); font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--fc-band-ink); }
+  .card .preview-note { margin: 0 0 18px; font-size: 14px; color: #d5dbe6; background: var(--fc-note-bg); border-radius: 12px; padding: 11px 14px; }
+  #firstcall-form .fc-form { max-width: 100%; font-family: var(--body-font); color: #fff; background: transparent; border: 0; box-shadow: none; padding: 0; }
+  #firstcall-form .fc-form h3 { font-family: var(--heading-font); font-size: 24px; color: #fff; }
+  #firstcall-form .fc-form .fc-sub { color: #d5dbe6; font-size: 15px; }
+  #firstcall-form .fc-form label { color: #fff; font-size: 14px; }
+  #firstcall-form .fc-form input[type=text], #firstcall-form .fc-form input[type=email], #firstcall-form .fc-form input[type=tel], #firstcall-form .fc-form textarea { background: #ffffff; color: #1b2330; caret-color: #1b2330; border: 1px solid rgba(255, 255, 255, .7); border-radius: 12px; padding: 13px 15px; font-size: 16px; }
+  #firstcall-form .fc-form input::placeholder, #firstcall-form .fc-form textarea::placeholder { color: #5d6573; opacity: 1; }
+  #firstcall-form .fc-form input:focus, #firstcall-form .fc-form textarea:focus { outline: 2px solid var(--fc-accent); outline-offset: 2px; border-color: #fff; }
+  #firstcall-form .fc-form .fc-consent, #firstcall-form .fc-form .fc-note, #firstcall-form .fc-form .fc-msg { color: #d5dbe6; }
+  #firstcall-form .fc-form .fc-err { color: #ffb4a8; }
+  #firstcall-form .fc-form .fc-done h3 { color: #fff; }
+  #firstcall-form .fc-form button { font-family: var(--heading-font); background: var(--fc-accent); color: var(--fc-accent-ink); border-radius: 999px; padding: 15px 18px; font-size: 17px; }
+  @media (max-width: 520px) { .card { padding: 22px 16px; } .card-logo { margin: -22px -16px 20px; padding: 12px 16px; min-height: 72px; } .card-logo img { max-height: 50px; } .card-logo span { font-size: 17px; } }
+  :root { --button-text: #ffffff; --ink: #000000; --muted: #3c4b5f; --bg: #f7f7ec; --soft: #f7f7ec; --header-bg: #f7f7ec; --card: #263a52; --card-border: #7494b4; --field-bg: #ffffff; --field-border: #7494b4; --heading: #000000; --card-ink: #ffffff; --card-muted: #d6e0ec; --form-heading: #a9c0da; --header-border: #7494b4; --accent: #4a6a8c; --heading-font: Georgia, 'Times New Roman', serif, system-ui, sans-serif; --body-font: Arial, Helvetica, sans-serif, system-ui, sans-serif; --field-ink: #1d2433; }
+  :root { --fc-bg: #263a52; --fc-accent: #7494b4; --fc-accent-ink: #101a28; --fc-note-bg: #3c4e63; --fc-band: #f7f7ec; --fc-band-ink: #1b2330; }
+  @media (max-width: 520px) { h1 { font-size: 25px; } .logo { font-size: 17px; } .logo-img { max-height: 52px; max-width: 150px; } .tagline { display: none; } }
+</style>
+</head>
+<body>
+<div class="preview-bar" role="note">Preview built for William&#x27;s Pressure Washing by Sri at FirstCall Automation. Not public.</div>
+<header>
+  <div class="wrap">
+    <img class="logo-img" src="logo.png" alt="William&#x27;s Pressure Washing">
+    <div class="head-right"><span class="tagline">All work done by William. Done right the first time.</span><a class="call" href="tel:7708154753">Call (770) 815-4753</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Your new request form</h1>
+    <p class="lead">This is the form we'd add to williamspw.com, in your colors. Try it the way a customer would: fill it out with your own email address.</p>
+    <div class="box card">
+      <div class="card-logo"><img src="logo.png" alt="William&#x27;s Pressure Washing"><span>William&#x27;s Pressure Washing</span></div>
+      <div id="firstcall-form"></div>
+      <script src="https://firstcall-service.firstcall-service.workers.dev/form/preview-williams-pressure-washing.js" async></script>
+    </div>
+
+    <h2>What happens when you send it</h2>
+    <ol>
+      <li>Within about a minute, you get a "We got your request" email from William&#x27;s Pressure Washing.</li>
+      <li>The owner gets an alert with the customer's name, phone, email and what they need. (In this preview the alert goes to Sri. Once it's turned on, it goes to you.)</li>
+      <li>Every request is saved on a private page you can check anytime.</li>
+    </ol>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Preview by <a href="https://firstcall-automation.com">FirstCall Automation</a>, 2026. Not public.</div>
+</footer>
+</body>
+</html>
