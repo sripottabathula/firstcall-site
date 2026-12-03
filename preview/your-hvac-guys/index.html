@@ -56,14 +56,27 @@
   ol li { margin-bottom: 6px; }
   footer { padding: 0 0 32px; color: var(--muted); font-size: 15px; }
   /* Restyle the embedded form to match the page (the form's own styles use plain .fc-form selectors). */
-  #firstcall-form .fc-form { max-width: 100%; font-family: var(--body-font); color: var(--card-ink); background: var(--card); border: 1px solid var(--card-border); box-shadow: var(--glow); }
-  #firstcall-form .fc-form h3 { font-family: var(--heading-font); color: var(--form-heading); }
-  #firstcall-form .fc-form .fc-sub, #firstcall-form .fc-form .fc-note { color: var(--card-muted); }
-  #firstcall-form .fc-form label { color: var(--card-ink); }
-  #firstcall-form .fc-form input[type=text], #firstcall-form .fc-form input[type=email], #firstcall-form .fc-form input[type=tel], #firstcall-form .fc-form textarea { color: var(--field-ink); background: var(--field-bg); border-color: var(--field-border); caret-color: var(--field-ink); }
-  #firstcall-form .fc-form input::placeholder, #firstcall-form .fc-form textarea::placeholder { color: var(--field-placeholder); opacity: 1; }
-  #firstcall-form .fc-form button { font-family: var(--heading-font); color: var(--button-text); }
+  /* Branded form card: same style as the full-site previews. Card = the website's main color, band = its header color,
+     button = website button color or, if the site has none, the logo's accent. build.py checks every pair (4.5:1). */
+  .card { background: var(--fc-bg); color: #fff; border-radius: 20px; padding: 28px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 14px 34px rgba(0, 0, 0, .14); }
+  .card-logo { display: flex; align-items: center; gap: 14px; background: var(--fc-band); color: var(--fc-band-ink); margin: -28px -28px 24px; padding: 14px 28px; min-height: 84px; border-bottom: 1px solid rgba(0, 0, 0, .06); }
+  .card-logo img { display: block; max-height: 60px; max-width: 200px; width: auto; height: auto; }
+  .card-logo span { font-family: var(--heading-font); font-weight: 700; font-size: 19px; line-height: 1.2; color: var(--fc-band-ink); }
+  .card .preview-note { margin: 0 0 18px; font-size: 14px; color: #d5dbe6; background: var(--fc-note-bg); border-radius: 12px; padding: 11px 14px; }
+  #firstcall-form .fc-form { max-width: 100%; font-family: var(--body-font); color: #fff; background: transparent; border: 0; box-shadow: none; padding: 0; }
+  #firstcall-form .fc-form h3 { font-family: var(--heading-font); font-size: 24px; color: #fff; }
+  #firstcall-form .fc-form .fc-sub { color: #d5dbe6; font-size: 15px; }
+  #firstcall-form .fc-form label { color: #fff; font-size: 14px; }
+  #firstcall-form .fc-form input[type=text], #firstcall-form .fc-form input[type=email], #firstcall-form .fc-form input[type=tel], #firstcall-form .fc-form textarea { background: #ffffff; color: #1b2330; caret-color: #1b2330; border: 1px solid rgba(255, 255, 255, .7); border-radius: 12px; padding: 13px 15px; font-size: 16px; }
+  #firstcall-form .fc-form input::placeholder, #firstcall-form .fc-form textarea::placeholder { color: #5d6573; opacity: 1; }
+  #firstcall-form .fc-form input:focus, #firstcall-form .fc-form textarea:focus { outline: 2px solid var(--fc-accent); outline-offset: 2px; border-color: #fff; }
+  #firstcall-form .fc-form .fc-consent, #firstcall-form .fc-form .fc-note, #firstcall-form .fc-form .fc-msg { color: #d5dbe6; }
+  #firstcall-form .fc-form .fc-err { color: #ffb4a8; }
+  #firstcall-form .fc-form .fc-done h3 { color: #fff; }
+  #firstcall-form .fc-form button { font-family: var(--heading-font); background: var(--fc-accent); color: var(--fc-accent-ink); border-radius: 999px; padding: 15px 18px; font-size: 17px; }
+  @media (max-width: 520px) { .card { padding: 22px 16px; } .card-logo { margin: -22px -16px 20px; padding: 12px 16px; min-height: 72px; } .card-logo img { max-height: 50px; } .card-logo span { font-size: 17px; } }
   :root { --button-text: #ffffff; --ink: #2f4f4f; --muted: #4a6666; --bg: #ffffff; --soft: #ffffff; --header-bg: #ffffff; --card: #d8fafa; --card-border: #2f4f4f; --field-bg: #ffffff; --field-border: #2f4f4f; --heading: #151515; --card-ink: #2f4f4f; --card-muted: #3d5c5c; --form-heading: #151515; --header-border: #d8fafa; --accent: #2f4f4f; --heading-font: 'Playfair Display', Georgia, serif, system-ui, sans-serif; --body-font: Roboto, Arial, sans-serif, system-ui, sans-serif; --field-ink: #1d2433; }
+  :root { --fc-bg: #2f4f4f; --fc-accent: #f88800; --fc-accent-ink: #101a28; --fc-note-bg: #446161; --fc-band: #ffffff; --fc-band-ink: #1b2330; }
   @media (max-width: 520px) { h1 { font-size: 25px; } .logo { font-size: 17px; } .logo-img { max-height: 52px; max-width: 150px; } .tagline { display: none; } }
 </style>
 </head>
@@ -80,7 +93,8 @@
   <div class="wrap">
     <h1>Your new request form</h1>
     <p class="lead">This is the form we'd add to yourhvacguys.com, in your colors. Try it the way a customer would: fill it out with your own email address.</p>
-    <div class="box">
+    <div class="box card">
+      <div class="card-logo"><img src="logo.png" alt="Your HVAC Guys"><span>Your HVAC Guys</span></div>
       <div id="firstcall-form"></div>
       <script src="https://firstcall-service.firstcall-service.workers.dev/form/preview-your-hvac-guys.js" async></script>
     </div>

@@ -11,12 +11,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
   :root {
-    --brand: #c2410c;
-    --brand-tint: #f8e8e2;
-    --brand-ink: #ffffff;
-    --brand-text: #aa390a;
-    --panel-btn: #c2410c;
-    --panel-btn-ink: #ffffff;
+    --brand: #f47a4c;
+    --brand-tint: #feefea;
+    --brand-ink: #111111;
+    --brand-text: #a55233;
+    --panel-btn: #f47a4c;
+    --panel-btn-ink: #111111;
+    --fc-bg: #0f2f66;
+    --fc-accent: #f47a4c;
+    --fc-accent-ink: #101a28;
+    --fc-note-bg: #274475;
     --bg: #faf6f0;
     --card: #ffffff;
     --ink: #1b2330;
@@ -204,6 +208,13 @@
   .gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
   .gallery img { width: 100%; height: 100%; object-fit: cover; }
 
+  /* Verified license badge (build.py "license_badge") */
+  .license-badge { display: inline-flex; align-items: center; gap: 14px; margin-top: 20px; text-decoration: none; color: var(--ink); }
+  .license-badge img { display: block; width: 150px; height: auto; flex: none; filter: drop-shadow(0 6px 14px rgba(18, 29, 43, .18)); }
+  .license-badge span { font-size: 14px; line-height: 1.35; color: var(--muted); }
+  .license-badge strong { display: block; font-size: 15px; color: var(--ink); }
+  .license-badge:hover span { text-decoration: underline; }
+  @media (max-width: 520px) { .license-badge img { width: 116px; } }
   /* Service area panel */
   .panel { background: var(--navy); color: #fff; border-radius: 32px; padding: 64px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; position: relative; overflow: hidden; }
   .panel::after { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .08), transparent 70%); pointer-events: none; }
@@ -214,7 +225,43 @@
   .towns span { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 7px 15px; font-size: 15px; font-weight: 600; }
   .panel .btn-white { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
   .panel .btn-white:hover { border-color: #fff; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; position: relative; z-index: 1; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start; position: relative; z-index: 1; margin-top: 30px; }
+  .panel-map { position: relative; z-index: 1; min-width: 0; }
+  /* Interactive service-area map (service-map.js + MapLibre). Rounded, dark teal, minimal controls. */
+  #areas .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .svc-map { position: relative; height: 560px; border-radius: 22px; overflow: hidden; background: #072733; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 18px 40px rgba(0, 0, 0, .35); isolation: isolate; }
+  .svc-map-canvas, .svc-map .svc-map-canvas.maplibregl-map { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .svc-legend { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; gap: 6px; padding: 9px 13px; border-radius: 12px; background: rgba(6, 30, 39, .82); border: 1px solid rgba(255, 255, 255, .14); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.2; backdrop-filter: blur(4px); }
+  .svc-legend span { display: flex; align-items: center; gap: 8px; }
+  .svc-legend i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; flex: none; }
+  .svc-legend .sw { background: var(--svc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--svc) 45%, transparent), 0 0 8px var(--svc); }
+  .svc-legend .ring { border: 2.5px solid #fff; background: transparent; width: 12px; height: 12px; }
+  .svc-locate { position: absolute; top: 12px; left: 12px; z-index: 2; display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(6, 30, 39, .88); color: #fff; font: 700 13px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(4px); }
+  .svc-locate::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--svc); box-shadow: 0 0 6px var(--svc); }
+  .svc-locate:hover { border-color: #fff; }
+  .svc-locate:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .svc-locate[disabled] { opacity: .75; cursor: progress; }
+  .svc-status { position: absolute; left: 12px; top: 58px; z-index: 2; max-width: calc(100% - 24px); margin: 0; padding: 9px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 700; line-height: 1.3; color: #fff; background: rgba(6, 30, 39, .92); border: 1px solid rgba(255, 255, 255, .18); }
+  .svc-status.ok { border-color: var(--svc); box-shadow: 0 0 0 1px var(--svc), 0 0 14px color-mix(in srgb, var(--svc) 55%, transparent); }
+  .svc-status.near { border-color: #f5b301; }
+  .svc-status[hidden] { display: none; }
+  .svc-fallback { display: none; position: absolute; inset: auto 16px 16px 16px; margin: 0; color: #fff; font-weight: 600; }
+  .svc-map-off .svc-fallback { display: block; }
+  .svc-map-off .svc-locate, .svc-map-off .svc-legend { display: none; }
+  .svc-you { position: relative; width: 18px; height: 18px; }
+  .svc-you span { position: absolute; inset: 0; border-radius: 50%; background: #fff; border: 3px solid #0b6bff; box-shadow: 0 0 0 2px #fff; }
+  .svc-you span::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid #fff; animation: svc-pulse 1.8s ease-out infinite; }
+  .svc-you b { position: absolute; left: 24px; top: -2px; color: #fff; font: 800 13px/1 var(--body); text-shadow: 0 0 3px #041820, 0 0 6px #041820; }
+  @keyframes svc-pulse { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .svc-you span::after { animation: none; } }
+  .svc-map .maplibregl-ctrl-group { background: rgba(6, 30, 39, .88); border: 1px solid rgba(255, 255, 255, .18); box-shadow: none; border-radius: 10px; overflow: hidden; }
+  .svc-map .maplibregl-ctrl-group button { width: 32px; height: 32px; }
+  .svc-map .maplibregl-ctrl-group button + button { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .svc-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+  .svc-map .maplibregl-ctrl.maplibregl-ctrl-attrib, .svc-map .maplibregl-ctrl-attrib.maplibregl-compact-show, .svc-map .maplibregl-ctrl-attrib.maplibregl-compact { background: rgba(6, 30, 39, .85); color: #b9c7cd; font-size: 10px; }
+  .svc-map .maplibregl-ctrl-attrib-inner { color: #b9c7cd; }
+  .svc-map .maplibregl-ctrl-attrib a { color: #d8e3e8; }
+  .svc-map .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent; }
 
   /* Contact */
   .contact .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
@@ -225,16 +272,27 @@
   .contact-list small { display: block; color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
   .contact-list strong { font-size: 17px; }
   .contact-list a { text-decoration: none; }
-  .form-card { background: var(--card); border-radius: 24px; box-shadow: var(--shadow); padding: 34px; }
-  .preview-note { margin: 0 0 18px; font-size: 14px; color: var(--muted); background: var(--bg); border-radius: 12px; padding: 11px 14px; }
+  /* Branded form card: dark, tinted with the business's own colors (build.py checks every pair for contrast). */
+  .form-card { background: var(--fc-bg); color: #fff; border-radius: 24px; box-shadow: var(--shadow); padding: 34px; overflow: hidden; }
+  /* Full-width top band in the site header's own color (like the top banner), not a floating box. */
+  .card-logo { display: flex; align-items: center; gap: 14px; background: var(--pill, #faf6f0); color: var(--pill-ink, #1b2330); margin: -34px -34px 26px; padding: 16px 34px; min-height: 84px; border-bottom: 1px solid rgba(0, 0, 0, .06); }
+  .card-logo img { display: block; max-height: 56px; max-width: 220px; width: auto; height: auto; }
+  .card-logo span { font-family: var(--display); font-weight: 700; font-size: 17px; line-height: 1.2; color: var(--pill-ink, #1b2330); }
+  .card-logo .wordmark { font-size: 20px; letter-spacing: -.01em; }
+  .preview-note { margin: 0 0 18px; font-size: 14px; color: #d5dbe6; background: var(--fc-note-bg); border-radius: 12px; padding: 11px 14px; }
 
   /* The embedded FirstCall form, restyled to match (its own styles use plain .fc-form selectors) */
-  #firstcall-form .fc-form { max-width: none; border: 0; padding: 0; background: transparent; box-shadow: none; font-family: var(--body); color: var(--ink); }
-  #firstcall-form .fc-form h3 { font-family: var(--display); font-size: 26px; letter-spacing: -.015em; color: var(--ink); }
-  #firstcall-form .fc-form .fc-sub { color: var(--muted); font-size: 15px; }
-  #firstcall-form .fc-form label { color: var(--ink); font-size: 14px; }
-  #firstcall-form .fc-form input[type=text], #firstcall-form .fc-form input[type=email], #firstcall-form .fc-form input[type=tel], #firstcall-form .fc-form textarea { background: #fbf9f6; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; font-size: 16px; }
-  #firstcall-form .fc-form button { border-radius: 999px; padding: 15px 18px; font-size: 16px; color: var(--brand-ink); }
+  #firstcall-form .fc-form { max-width: none; border: 0; padding: 0; background: transparent; box-shadow: none; font-family: var(--body); color: #fff; }
+  #firstcall-form .fc-form h3 { font-family: var(--display); font-size: 26px; letter-spacing: -.015em; color: #fff; }
+  #firstcall-form .fc-form .fc-sub { color: #d5dbe6; font-size: 15px; }
+  #firstcall-form .fc-form label { color: #fff; font-size: 14px; }
+  #firstcall-form .fc-form input[type=text], #firstcall-form .fc-form input[type=email], #firstcall-form .fc-form input[type=tel], #firstcall-form .fc-form textarea { background: #ffffff; color: #1b2330; caret-color: #1b2330; border: 1px solid rgba(255, 255, 255, .7); border-radius: 12px; padding: 13px 15px; font-size: 16px; }
+  #firstcall-form .fc-form input::placeholder, #firstcall-form .fc-form textarea::placeholder { color: #5d6573; opacity: 1; }
+  #firstcall-form .fc-form input:focus, #firstcall-form .fc-form textarea:focus { outline: 2px solid var(--fc-accent); outline-offset: 2px; border-color: #fff; }
+  #firstcall-form .fc-form .fc-consent, #firstcall-form .fc-form .fc-note, #firstcall-form .fc-form .fc-msg { color: #d5dbe6; }
+  #firstcall-form .fc-form .fc-err { color: #ffb4a8; }
+  #firstcall-form .fc-form .fc-done h3 { color: #fff; }
+  #firstcall-form .fc-form button { background: var(--fc-accent); border-radius: 999px; padding: 15px 18px; font-size: 16px; color: var(--fc-accent-ink); }
 
   /* Footer */
   footer { background: var(--navy); color: #aeb7c4; font-size: 15px; }
@@ -273,6 +331,7 @@
   }
   @media (max-width: 960px) {
     .hero .wrap, .about .wrap, .contact .wrap, .panel { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    #areas .panel { grid-template-columns: minmax(0, 1fr); }
     .actions { justify-content: flex-start; }
     .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .trust div:nth-child(3) { border-left: 0; }
@@ -322,8 +381,14 @@
     .review-body { padding: 26px 22px 28px; gap: 14px; }
     .review-body blockquote { font-size: 17px; }
     .panel { padding: 36px 22px; border-radius: 24px; }
+    .svc-map { height: 440px; border-radius: 18px; }
+    .svc-legend { font-size: 11.5px; padding: 8px 10px; }
+    .svc-locate { font-size: 12.5px; padding: 9px 12px; }
     .actions .btn { flex: 1 1 100%; }
     .form-card { padding: 24px 18px; }
+    .card-logo { margin: -24px -18px 22px; padding: 14px 18px; min-height: 72px; }
+    .card-logo img { max-height: 48px; max-width: 170px; }
+    .card-logo span { font-size: 15px; }
     .foot-top { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 52px 0 28px; }
     .foot-bottom { padding-bottom: 96px; }
     .quickbar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .97); box-shadow: 0 -6px 24px rgba(18, 29, 43, .12); }
@@ -341,7 +406,7 @@
   </div>
 </div>
 
-<header class="site-head ribbon" style="--ribbon: #141414; --ribbon-ink: #ffffff">
+<header class="site-head ribbon" style="--ribbon: #0f2f66; --ribbon-ink: #ffffff">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Nicks Electrical Services LLC home"><img src="logo.png" alt="Nicks Electrical Services LLC"><span>Nicks Electrical Services LLC</span></a>
     <nav class="nav" aria-label="Main">
@@ -470,11 +535,19 @@ Overall he was very friendly and easy to work with. I definitely would recommend
         <h2>Serving Buford and nearby</h2>
         <p class="sub">Call, or send a request and get a reply within a minute.</p>
         <div class="towns"><span>Buford</span><span>Gainesville</span><span>Jefferson</span></div>
+        <div class="actions">
+          <a class="btn btn-panel" href="#contact">Request service</a>
+          <a class="btn btn-white" href="tel:7708652172"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (770) 865-2172</a>
+        </div>
       </div>
-      <div class="actions">
-        <a class="btn btn-panel" href="#contact">Request service</a>
-        <a class="btn btn-white" href="tel:7708652172"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (770) 865-2172</a>
+      <div class="panel-map"><div class="svc-map" data-map="map/" style="--svc:#f47a4c">
+        <div class="svc-map-canvas" role="img" aria-label="Map of the Nicks Electrical Services service area in Georgia: Gwinnett, Hall, Jackson Counties"></div>
+        <div class="svc-legend" aria-hidden="true"><span><i class="sw"></i>Service Area</span><span><i class="ring"></i>Major City</span></div>
+        <button type="button" class="svc-locate">Check my location</button>
+        <p class="svc-status" role="status" aria-live="polite" hidden></p>
+        <p class="svc-fallback">Service area: Gwinnett, Hall, Jackson Counties, Georgia.</p>
       </div>
+      <script src="service-map.js" defer></script></div>
     </div>
   </div>
 </section>
@@ -492,6 +565,7 @@ Overall he was very friendly and easy to work with. I definitely would recommend
       </ul>
     </div>
     <div class="form-card" id="request">
+      <div class="card-logo" style="--pill:#0f2f66;--pill-ink:#ffffff"><img src="logo.png" alt="Nicks Electrical Services LLC"><span>Nicks Electrical Services LLC</span></div>
       <p class="preview-note">This form works. Fill it out with your own email and you'll get the same instant reply your customers would.</p>
       <div id="firstcall-form"></div>
       <script src="https://firstcall-service.firstcall-service.workers.dev/form/preview-nicks-electrical-services.js" async></script>
