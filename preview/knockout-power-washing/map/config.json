@@ -1,0 +1,56 @@
+{
+ "business": "Knockout Power Washing",
+ "color": "#22c55e",
+ "edge": "#59d486",
+ "counties": [
+  "Gordon County"
+ ],
+ "towns": [
+  {
+   "name": "Calhoun",
+   "lon": -84.9511,
+   "lat": 34.5026
+  }
+ ],
+ "cities": [
+  {
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "big": true,
+   "west": true
+  },
+  {
+   "name": "Chattanooga",
+   "lat": 35.0456,
+   "lon": -85.3097,
+   "above": true
+  },
+  {
+   "name": "Greenville",
+   "lat": 34.8526,
+   "lon": -82.394
+  },
+  {
+   "name": "Augusta",
+   "lat": 33.4735,
+   "lon": -82.0105
+  },
+  {
+   "name": "Savannah",
+   "lat": 32.0809,
+   "lon": -81.0912,
+   "west": true
+  },
+  {
+   "name": "Montgomery",
+   "lat": 32.3792,
+   "lon": -86.3077
+  },
+  {
+   "name": "Tallahassee",
+   "lat": 30.4383,
+   "lon": -84.2807
+  }
+ ]
+}
