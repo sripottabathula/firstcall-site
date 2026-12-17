@@ -1,0 +1,78 @@
+{
+ "business": "CSRA Plumbing Pros",
+ "color": "#22c55e",
+ "edge": "#59d486",
+ "counties": [
+  "Richmond County",
+  "Jefferson County",
+  "Warren County"
+ ],
+ "towns": [
+  {
+   "name": "Augusta",
+   "lon": -81.975,
+   "lat": 33.4703
+  },
+  {
+   "name": "Hephzibah",
+   "lon": -82.0957,
+   "lat": 33.2923
+  },
+  {
+   "name": "Blythe",
+   "lon": -82.2074,
+   "lat": 33.3031
+  },
+  {
+   "name": "Stapleton",
+   "lon": -82.4668,
+   "lat": 33.2157
+  },
+  {
+   "name": "Warrenton",
+   "lon": -82.6654,
+   "lat": 33.4061
+  }
+ ],
+ "cities": [
+  {
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "big": true,
+   "west": true
+  },
+  {
+   "name": "Chattanooga",
+   "lat": 35.0456,
+   "lon": -85.3097,
+   "above": true
+  },
+  {
+   "name": "Greenville",
+   "lat": 34.8526,
+   "lon": -82.394
+  },
+  {
+   "name": "Augusta",
+   "lat": 33.4735,
+   "lon": -82.0105
+  },
+  {
+   "name": "Savannah",
+   "lat": 32.0809,
+   "lon": -81.0912,
+   "west": true
+  },
+  {
+   "name": "Montgomery",
+   "lat": 32.3792,
+   "lon": -86.3077
+  },
+  {
+   "name": "Tallahassee",
+   "lat": 30.4383,
+   "lon": -84.2807
+  }
+ ]
+}

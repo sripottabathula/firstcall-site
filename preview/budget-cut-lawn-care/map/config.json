@@ -1,0 +1,83 @@
+{
+ "business": "Budget Cut Lawn Care",
+ "color": "#22c55e",
+ "edge": "#59d486",
+ "counties": [
+  "Paulding County",
+  "Cobb County",
+  "Douglas County"
+ ],
+ "towns": [
+  {
+   "name": "Dallas",
+   "lon": -84.8408,
+   "lat": 33.9237
+  },
+  {
+   "name": "Hiram",
+   "lon": -84.7619,
+   "lat": 33.8757
+  },
+  {
+   "name": "New Hope",
+   "lon": -84.7966,
+   "lat": 33.9612
+  },
+  {
+   "name": "Yorkville",
+   "lon": -84.9727,
+   "lat": 33.9187
+  },
+  {
+   "name": "Powder Springs",
+   "lon": -84.6838,
+   "lat": 33.8595
+  },
+  {
+   "name": "Douglasville",
+   "lon": -84.7477,
+   "lat": 33.7515
+  }
+ ],
+ "cities": [
+  {
+   "name": "Atlanta",
+   "lat": 33.749,
+   "lon": -84.388,
+   "big": true,
+   "west": true
+  },
+  {
+   "name": "Chattanooga",
+   "lat": 35.0456,
+   "lon": -85.3097,
+   "above": true
+  },
+  {
+   "name": "Greenville",
+   "lat": 34.8526,
+   "lon": -82.394
+  },
+  {
+   "name": "Augusta",
+   "lat": 33.4735,
+   "lon": -82.0105
+  },
+  {
+   "name": "Savannah",
+   "lat": 32.0809,
+   "lon": -81.0912,
+   "west": true
+  },
+  {
+   "name": "Montgomery",
+   "lat": 32.3792,
+   "lon": -86.3077
+  },
+  {
+   "name": "Tallahassee",
+   "lat": 30.4383,
+   "lon": -84.2807
+  }
+ ]
+}
